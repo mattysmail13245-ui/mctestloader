@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Minecraft Projekt</title>
+    <style>
+        /* Grund-Einstellungen */
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #1a1a1a;
+            color: white;
+            font-family: Arial, sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Das Menü oben */
+        .navi {
+            background-color: rgba(0,0,0,0.9);
+            padding: 20px;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 999;
+            text-align: center;
+            border-bottom: 3px solid #55ff55;
+        }
+
+        .navi a {
+            color: white;
+            text-decoration: none;
+            margin: 0 20px;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        /* Startbildschirm */
+        .start-zone {
+            height: 100vh;
+            background-color: #333; /* Falls Bild mc1 fehlt */
+            background-image: url("mc1.png");
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        #logo-bild {
+            width: 500px;
+            max-width: 85%;
+            /* Kleiner Effekt damit man es sieht falls Bild fehlt */
+            min-height: 100px;
+        }
+
+        /* Hauptinhalt zum Scrollen */
+        .info-seite {
+            padding: 100px 20px;
+            background-color: #2c2c2c;
+            text-align: center;
+        }
+
+        .info-seite h1 {
+            color: #55ff55;
+            font-size: 45px;
+        }
+
+        /* Das Bild das rein-animiert wird */
+        .charakter {
+            width: 250px;
+            margin: 60px auto;
+            display: block;
+            
+            /* Startzustand (unsichtbar) */
+            opacity: 0;
+            transform: translateY(50px);
+            transition: 1.2s all ease-out;
+            
+            background-color: #444; /* Platzhalter für mc2.png */
+        }
+
+        /* Diese Klasse kommt per JS dazu */
+        .aktiv {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        footer {
+            background: #000;
+            padding: 40px;
+            text-align: center;
+            border-top: 2px solid #555;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="navi">
+        <a href="index.html">Start</a>
+        <a href="biome.html">Biome</a>
+        <a href="crafting.html">Crafting</a>
+        <a href="impressum.html">Impressum</a>
+    </div>
+
+    <div class="start-zone">
+        <img src="mc3.png" id="logo-bild" alt="Minecraft Logo">
+    </div>
+
+    <div class="info-seite">
+        <h1>Entdecke die Welt</h1>
+        <p style="font-size: 20px; max-width: 700px; margin: 0 auto;">
+            Minecraft ist ein Spiel aus Blöcken, die du abbauen und setzen kannst. 
+            Es gibt Monster, Tiere und unendliche Welten zu entdecken.
+        </p>
+
+        <img src="mc2.png" class="charakter" id="scroll-figur" alt="Charakter">
+
+        <p style="margin-top: 60px;">
+            Bau dir dein eigenes Haus oder geh tief in die Minen, 
+            um Diamanten zu finden!
+        </p>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Mein Minecraft Schulprojekt</p>
+    </footer>
+
+    <script>
+        window.onscroll = function() {
+            var figur = document.getElementById("scroll-figur");
+            var position = figur.getBoundingClientRect().top;
+            var bildschirm = window.innerHeight;
+
+            // Wenn das Bild im Sichtfeld ist
+            if (position < bildschirm - 100) {
+                figur.classList.add("aktiv");
+            }
+        };
+    </script>
+
+</body>
+</html>

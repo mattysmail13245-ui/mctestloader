@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minecraft Crafting</title>
+    <style>
+        body {
+            margin: 0;
+            background-color: #1a1a1a;
+            color: white;
+            font-family: Arial, sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Menü oben - Handy optimiert */
+        .navi {
+            background-color: #000;
+            padding: 10px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            text-align: center;
+            border-bottom: 3px solid #7a5230; 
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap; /* Zeilenumbruch für Handys */
+        }
+
+        .navi a {
+            color: white;
+            text-decoration: none;
+            margin: 5px 15px;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        /* Hintergrundbild oben */
+        .header-crafting {
+            height: 40vh;
+            min-height: 250px;
+            background-image: url("c2.png");
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 40px;
+        }
+
+        .ueberschrift {
+            background: rgba(0,0,0,0.6);
+            padding: 15px 20px;
+            border: 2px solid #fff;
+            text-align: center;
+            margin: 0 10px;
+        }
+
+        .ueberschrift h1 {
+            font-size: clamp(20px, 6vw, 40px);
+            margin: 0;
+        }
+
+        /* Werkbank Bereich */
+        .werkbank-info {
+            padding: 40px 20px;
+            text-align: center;
+            background-color: #2c2c2c;
+        }
+
+        #werkbank-bild {
+            width: 120px;
+            max-width: 40%;
+            height: auto;
+            margin-bottom: 20px;
+        }
+
+        /* Crafting-Fenster Bereich */
+        .fenster-bereich {
+            padding: 60px 15px;
+            background-color: #333;
+            text-align: center;
+        }
+
+        /* c3.png Animation */
+        .crafting-fenster {
+            width: 500px;
+            max-width: 95%; /* Wichtig für Handy */
+            height: auto;
+            margin: 30px auto;
+            display: block;
+            opacity: 0;
+            transform: scale(0.8);
+            transition: 0.8s all ease-out;
+        }
+
+        .sichtbar {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        footer {
+            padding: 30px;
+            background: #111;
+            text-align: center;
+            font-size: 14px;
+            color: #888;
+        }
+
+        /* Media Query für kleine Bildschirme */
+        @media (max-width: 480px) {
+            .navi a {
+                font-size: 14px;
+                margin: 5px 10px;
+            }
+            .werkbank-info {
+                padding: 30px 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="navi">
+        <a href="index.html">Home</a>
+        <a href="biome.html">Biome</a>
+        <a href="crafting.html">Crafting</a>
+    </div>
+
+    <div class="header-crafting">
+        <div class="ueberschrift">
+            <h1>WERKBANK & REZEPTE</h1>
+        </div>
+    </div>
+
+    <div class="werkbank-info">
+        <img src="c1.png" id="werkbank-bild" alt="Werkbank">
+        <h2>Alles beginnt hier</h2>
+        <p>Platziere vier Holzbretter im Inventar, um eine Werkbank zu bauen.</p>
+    </div>
+
+    <div class="fenster-bereich">
+        <h3>So craftest du:</h3>
+        <p>Das 3x3 Feld brauchst du für Werkzeuge.</p>
+
+        <img src="c3.png" class="crafting-fenster" id="fenster" alt="Crafting Menu">
+    </div>
+
+    <footer>
+        <p>Minecraft Fanseite - Schulprojekt 2026</p>
+    </footer>
+
+    <script>
+        function scrollCheck() {
+            var f = document.getElementById("fenster");
+            if(f) {
+                var pos = f.getBoundingClientRect().top;
+                var win = window.innerHeight;
+                if (pos < win - 50) {
+                    f.classList.add("sichtbar");
+                }
+            }
+        }
+        window.addEventListener('scroll', scrollCheck);
+        scrollCheck(); // Falls man direkt auf dem Bild landet
+    </script>
+
+</body>
+</html>

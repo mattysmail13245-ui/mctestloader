@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Minecraft Biome</title>
+    <style>
+        body {
+            margin: 0;
+            background-color: #1a1a1a;
+            color: #eeeeee;
+            font-family: 'Trebuchet MS', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Das Menü oben */
+        .nav-leiste {
+            background-color: #000;
+            padding: 15px;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 10;
+            border-bottom: 3px solid #3c8527; 
+        }
+
+        .nav-leiste a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .nav-leiste a:hover {
+            color: #55ff55;
+        }
+
+        /* Oben b1.png als Hintergrund */
+        .kopf-bereich {
+            height: 450px;
+            background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url("b1.png");
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 50px;
+            border-bottom: 8px solid #222;
+        }
+
+        .kopf-bereich h1 {
+            font-size: 55px;
+            text-shadow: 4px 4px #000;
+            border: 5px solid #fff;
+            padding: 15px 30px;
+            background: rgba(0,0,0,0.4);
+        }
+
+        /* Welt-Generation GIF b3.gif */
+        .gif-abschnitt {
+            padding: 60px 20px;
+            background-color: #252525;
+            text-align: center;
+        }
+
+        .gif-abschnitt img {
+            max-width: 95%;
+            width: 600px;
+            border: 6px solid #111;
+            box-shadow: 0px 0px 15px #000;
+        }
+
+        /* Baum b2.png Sektion */
+        .baum-info {
+            padding: 90px 20px;
+            text-align: center;
+            background: #1a1a1a;
+        }
+
+        .info-kasten {
+            max-width: 750px;
+            margin: 0 auto;
+            line-height: 1.7;
+            background: #333;
+            padding: 25px;
+            border-left: 6px solid #3c8527;
+            font-size: 19px;
+        }
+
+        /* Das Bild b2.png das einblendet */
+        #baum-bild {
+            width: 240px;
+            margin-top: 40px;
+            opacity: 0;
+            transform: translateY(70px);
+            transition: 0.9s all ease-out;
+        }
+
+        /* Klasse für die Animation */
+        .bild-kommt {
+            opacity: 1 !important;
+            transform: translateY(0) !important;
+        }
+
+        footer {
+            background: #000;
+            padding: 40px;
+            text-align: center;
+            font-size: 14px;
+            color: #888;
+            border-top: 2px solid #333;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="nav-leiste">
+        <a href="index.html">Startseite</a>
+        <a href="biome.html">Biome</a>
+        <a href="crafting.html">Crafting</a>
+    </div>
+
+    <div class="kopf-bereich">
+        <h1>DIE BIOME</h1>
+    </div>
+
+    <div class="gif-abschnitt">
+        <h2>Wie die Welt entsteht</h2>
+        <p>In Minecraft wird jedes Mal eine neue Welt generiert:</p>
+        <img src="b3.gif" alt="Welt GIF">
+    </div>
+
+    <div class="baum-info">
+        <div class="info-kasten">
+            Es gibt viele verschiedene Biome in Minecraft, wie zum Beispiel Wüsten, 
+            Dschungel oder verschneite Berge. Das wichtigste Biom ist aber der Wald, 
+            weil man dort Holz findet. Ohne Holz kann man keine Werkzeuge craften.
+        </div>
+        
+        <img src="b2.png" id="baum-bild" alt="Minecraft Baum">
+    </div>
+
+    <footer>
+        Minecraft Projekt - Erstellt für die Schule (2026)
+    </footer>
+
+    <script>
+        // Checkt das Scrollen für den Baum b2
+        function scrollEffekt() {
+            var bild = document.getElementById("baum-bild");
+            var abstand = bild.getBoundingClientRect().top;
+            var hoehe = window.innerHeight;
+
+            if (abstand < hoehe - 100) {
+                bild.classList.add("bild-kommt");
+            }
+        }
+
+        window.addEventListener('scroll', scrollEffekt);
+        // Einmal am Anfang checken
+        scrollEffekt();
+    </script>
+
+</body>
+</html>
